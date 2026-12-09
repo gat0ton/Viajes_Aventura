@@ -17,8 +17,21 @@ class UsuarioDAO:
             with self.conexion.conectar() as conexion_activa:                           # 1. Conectar
                 cursor = self.conexion.ejecuta_query(                                    # 2. Cursor y query
                     conexion_activa,
-                    "INSERT INTO usuario (username, passwordHash, rol) VALUES (%s, %s, %s)",
-                    (usuario_dto.username, usuario_dto.password_hash, usuario_dto.rol),
+                    "INSERT INTO usuario "
+                    "(username, passwordHash, rol, nombre, identificacion, correo, "
+                    "fecha_nacimiento, pais, codigo_moneda) "
+                    "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)",
+                    (
+                        usuario_dto.username,
+                        usuario_dto.password_hash,
+                        usuario_dto.rol,
+                        usuario_dto.nombre,
+                        usuario_dto.identificacion,
+                        usuario_dto.correo,
+                        usuario_dto.fecha_nacimiento,
+                        usuario_dto.pais,
+                        usuario_dto.codigo_moneda,
+                    ),
                 )
                 try:
                     self.conexion.commit(conexion_activa)                                # 3. Commit
@@ -34,7 +47,9 @@ class UsuarioDAO:
             with self.conexion.conectar() as conexion_activa:                           # 1. Conectar
                 cursor = self.conexion.ejecuta_query(                                    # 2. Cursor y query
                     conexion_activa,
-                    "SELECT numUsuario, username, passwordHash, rol FROM usuario WHERE username = %s",
+                    "SELECT numUsuario, username, passwordHash, rol, nombre, "
+                    "identificacion, correo, fecha_nacimiento, pais, codigo_moneda "
+                    "FROM usuario WHERE username = %s",
                     (username,),
                 )
                 try:

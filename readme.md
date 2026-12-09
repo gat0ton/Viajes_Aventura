@@ -9,14 +9,14 @@ Este proyecto contiene únicamente el inicio de sesión y la configuración del 
 
 ## Preparación
 
-1. Ejecuta `ecotech_solutions.sql` en MySQL para crear la base de datos y la tabla `usuario`.
+1. Ejecuta `ViajesAventura.sql`; es el único script de base de datos, define todo el esquema y unifica la tabla `usuario` en `viajes_aventura`.
 2. Copia `ejemplo.env` como `.env` y completa los datos de conexión:
 
    ```text
    DB_HOST=localhost
    DB_USER=root
    DB_PASSWORD=
-   DB_NAME=ecotech_solutions
+   DB_NAME=viajes_aventura
    DB_PORT=3306
    ```
 

@@ -3,7 +3,12 @@
 # las contraseñas le llegan ya transformadas en hash desde el servicio.
 class Usuario:
 
-    _ROLES_VALIDOS = {"Administrador", "Empleado"}
+    _ROLES_VALIDOS = {
+        "Administrador",
+        "Empleado",
+        "Agente de Viajes",
+        "Cliente",
+    }
 
     def __init__(self, username, password, rol):
         # password guarda el hash de la contraseña, nunca el texto original
